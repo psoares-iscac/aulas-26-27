@@ -1,11 +1,19 @@
+import os
 
+def limpar_ecra2():
+    """Limpa a consola (Windows, macOS ou Linux)."""
+    if os.name == "nt":
+        os.system("cls")
+    else:
+        os.system("clear")
 # ---------- Funções ----------
-def limpar_ecra():
+def limpar_ecra1():
     """Limpa a consola usando códigos ANSI."""
     print("\033[H\033[J", end="")
 
 
 # ---- coloquei esta depois da aula, utilizar sempre que querem ver a ficha de um socio
+# ---- visualmente fica mais engraçado
 def mostrar_socio(cliente):
     """Mostra a ficha completa de um sócio."""
     imc = cliente["peso"] / cliente["altura"] ** 2
