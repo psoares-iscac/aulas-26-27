@@ -4,6 +4,22 @@ def limpar_ecra():
     """Limpa a consola usando códigos ANSI."""
     print("\033[H\033[J", end="")
 
+
+# ---- coloquei esta depois da aula, utilizar sempre que querem ver a ficha de um socio
+def mostrar_socio(cliente):
+    """Mostra a ficha completa de um sócio."""
+    imc = cliente["peso"] / cliente["altura"] ** 2
+    print(f"{' FICHA DE SÓCIO ':=^30}")
+    print(f"{'N.º sócio:':<12}{cliente['socio']:>18}")
+    print(f"{'Nome:':<12}{cliente['nome']:>18}")
+    print(f"{'Idade:':<12}{cliente['idade']:>13} anos")
+    print(f"{'Peso:':<12}{cliente['peso']:>15.1f} kg")
+    print(f"{'Altura:':<12}{cliente['altura']:>16.2f} m")
+    print(f"{'IMC:':<12}{imc:>18.1f}")
+    print("=" * 30)
+
+
+
 def imprimir_socio(c):
     print(f"{c['socio']:>4}  {c['nome']:<10}{c['idade']:>6}{c['peso']:>8.1f}{c['altura']:>8.2f}")
     
@@ -97,8 +113,8 @@ while opcao != "0":
         if ficha != None:
             print(f"{'N.º':>4}  {'Nome':<10}{'Idade':>6}{'Peso':>8}{'Altura':>8}")
             print("-" * 36)
-            imprimir_socio(ficha)
-
+            #imprimir_socio(ficha)
+            mostrar_socio(ficha)
 
     elif opcao == "0":
         print("Até breve!")
